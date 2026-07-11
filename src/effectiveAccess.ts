@@ -40,7 +40,8 @@ export type AccessSource =
   | 'AGENT_SUBSCRIPTION'
   | 'AICONFIG_OWNER'
   | 'USER_SELF'
-  | 'PUBLIC_VISIBILITY';
+  | 'PUBLIC_VISIBILITY'
+  | 'PRINCIPAL_GRANT';
 
 export interface AccessGrant {
   source: AccessSource;
@@ -98,6 +99,8 @@ export function strength(c: Caps): number {
 export const CAPABILITY_SOURCES: ReadonlySet<AccessSource> = new Set<AccessSource>([
   'AGENT_SUBSCRIPTION',
   'PUBLIC_VISIBILITY',
+  // An individual action grant confers capabilities, not a role label.
+  'PRINCIPAL_GRANT',
 ]);
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
