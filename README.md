@@ -63,6 +63,44 @@ evaluatePolicyChain('memory.write', [org, app]); // false — the app layer narr
 `explainPolicyChain` returns the same verdict with per-layer attribution
 ("which link denied this?") for debugging surfaces.
 
+### Grant model — roles as bundles, grants as exceptions
+
+The additive axis of action authorization. A **role** is a named bundle of
+actions (`DEFAULT_ROLE_BUNDLES` transcribes exactly what hadron-server's
+role gates enforce); an **individual grant** hands one principal extra
+actions without changing their role. The effective set is the union of
+both — and the ceiling chain above can only ever subtract from it:
+
+```ts
+import { evaluateActionAuthorization } from '@hadron-memory/access-control';
+
+// A contributor cannot clone a memory…
+evaluateActionAuthorization({ action: 'memory.clone', roles: ['CONTRIBUTOR'] });
+// → { allowed: false, grantAllowed: false, ... }
+
+// …unless they hold an individual grant for it…
+evaluateActionAuthorization({
+  action: 'memory.clone',
+  roles: ['CONTRIBUTOR'],
+  grants: [{ actions: ['memory.clone'] }],
+});
+// → { allowed: true, ... }
+
+// …and an org ceiling ("nothing leaves this org") beats both.
+evaluateActionAuthorization({
+  action: 'memory.clone',
+  roles: ['ADMIN'],
+  ceilings: [{ allow: ['memory.read', 'memory.write'] }],
+});
+// → { allowed: false, grantAllowed: true, ceilingAllowed: false }
+```
+
+There is no explicit Deny: "a contributor may not clone" is expressed by
+*omitting* `memory.clone` from the bundle, and the exception is an additive
+grant — mirroring AWS's identity-policies ∩ permission-boundaries split.
+Strict ownership (personal/private memory) and the platform-admin bypass
+compose around this call on the server.
+
 ### Memory-authorization predicate (spec 023)
 
 `resolveMemoryAuthorization` is the canonical per-class decision tree for

@@ -16,12 +16,22 @@
  *     match an entry (exact, `prefix.*`, or `*`).
  */
 
-/** v1 action vocabulary (plan §4). `tool.<name>` is reserved. */
+/**
+ * Action vocabulary. `tool.<name>` is reserved.
+ *
+ * The run-time verbs (run.execute, llm.invoke, comm.outbound) came with the
+ * spec-040 policy chain; the memory-management verbs (create/clone/delete)
+ * were added for the grant model — they are what the role bundles in
+ * `grants.ts` govern.
+ */
 export type PolicyAction =
   | 'run.execute'
   | 'llm.invoke'
   | 'memory.read'
   | 'memory.write'
+  | 'memory.create'
+  | 'memory.clone'
+  | 'memory.delete'
   | 'comm.outbound'
   | `tool.${string}`;
 

@@ -1,6 +1,6 @@
 {
   "name": "@hadron-memory/access-control",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Hadron's authorization core — the pure, isomorphic access-control evaluators used by hadron-server and every Hadron client. The server is always the enforcement authority; clients use this to predict its decisions.",
   "license": "MIT",
   "author": "Hadron Memory",

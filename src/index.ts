@@ -19,6 +19,20 @@ export {
   explainPolicyChain,
 } from './policy.js';
 
+// Grant model — the additive axis (roles-as-bundles ∪ individual grants)
+// and its composition with the ceiling chain (design:grant-model).
+export {
+  type OrgRole,
+  type RoleBundleMap,
+  type PrincipalGrantLike,
+  type ActionAuthorizationInput,
+  type ActionAuthorizationResult,
+  DEFAULT_ROLE_BUNDLES,
+  effectiveAllowList,
+  grantsAllow,
+  evaluateActionAuthorization,
+} from './grants.js';
+
 // Shared lifecycle predicate for grant-shaped rows (activated/revoked/expires).
 export { type LifecycleLike, isLifecycleActive } from './lifecycle.js';
 
