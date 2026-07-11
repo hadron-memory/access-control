@@ -1,0 +1,52 @@
+{
+  "name": "@hadron-memory/access-control",
+  "version": "0.1.0",
+  "description": "Hadron's authorization core — the pure, isomorphic access-control evaluators used by hadron-server and every Hadron client. The server is always the enforcement authority; clients use this to predict its decisions.",
+  "license": "MIT",
+  "author": "Hadron Memory",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hadron-memory/access-control.git"
+  },
+  "homepage": "https://github.com/hadron-memory/access-control#readme",
+  "bugs": {
+    "url": "https://github.com/hadron-memory/access-control/issues"
+  },
+  "keywords": [
+    "hadron",
+    "authorization",
+    "access-control",
+    "policy",
+    "authz"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "packageManager": "pnpm@11.5.2",
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.18"
+  }
+}
